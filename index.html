@@ -1,0 +1,1092 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Jennyjoy Cailo — Live Host & Brand Ambassador</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@300;400;500;600&family=Inter:wght@300;400;500&family=JetBrains+Mono:wght@300;400&display=swap" rel="stylesheet">
+<style>
+
+:root{
+  --bg:#150910;
+  --bg-soft:#1d0f1a;
+  --bg-card:#221221;
+  --pink:#ff4d94;
+  --pink-dim:#c93b74;
+  --lavender:#c6a6ff;
+  --gold:#ffd166;
+  --text:#f7eef3;
+  --text-soft:#b79aa9;
+  --line:rgba(247,238,243,0.10);
+  --line-strong:rgba(247,238,243,0.18);
+  --radius:18px;
+  --maxw:1180px;
+}
+
+*{margin:0;padding:0;box-sizing:border-box;}
+html{scroll-behavior:smooth;}
+
+body{
+  background:var(--bg);
+  color:var(--text);
+  font-family:'Inter',sans-serif;
+  font-weight:300;
+  line-height:1.6;
+  overflow-x:hidden;
+  position:relative;
+}
+
+body::before{
+  content:'';
+  position:fixed;
+  inset:0;
+  background:
+    radial-gradient(ellipse 700px 500px at 12% -5%, rgba(255,77,148,0.16), transparent 60%),
+    radial-gradient(ellipse 600px 500px at 100% 20%, rgba(198,166,255,0.12), transparent 60%),
+    radial-gradient(ellipse 800px 600px at 50% 100%, rgba(255,209,102,0.06), transparent 60%);
+  pointer-events:none;
+  z-index:0;
+}
+
+/* subtle ambient cursor glow */
+.cursor-glow{
+  position:fixed;
+  top:0; left:0;
+  width:420px; height:420px;
+  border-radius:50%;
+  background:radial-gradient(circle, rgba(255,77,148,0.10), transparent 70%);
+  pointer-events:none;
+  z-index:2;
+  transform:translate(-50%,-50%);
+  transition:opacity 0.4s ease;
+  opacity:0;
+  will-change:transform;
+}
+
+/* scroll progress bar */
+.progress-bar{
+  position:fixed;
+  top:0; left:0;
+  height:2px;
+  width:0%;
+  background:linear-gradient(100deg, var(--pink), var(--lavender) 65%, var(--gold));
+  z-index:200;
+  transition:width 0.08s linear;
+}
+
+.wrap{max-width:var(--maxw); margin:0 auto; padding:0 28px; position:relative; z-index:1;}
+
+a{color:inherit; text-decoration:none;}
+
+::selection{background:var(--pink); color:#150910;}
+
+h1,h2,h3{font-family:'Space Grotesk',sans-serif; font-weight:400; letter-spacing:-0.01em;}
+
+.eyebrow{
+  font-family:'JetBrains Mono',monospace;
+  font-weight:300;
+  font-size:12px;
+  letter-spacing:0.18em;
+  text-transform:uppercase;
+  color:var(--pink);
+  display:inline-flex;
+  align-items:center;
+  gap:8px;
+}
+.eyebrow::before{
+  content:'';
+  width:6px;height:6px;
+  border-radius:50%;
+  background:var(--pink);
+  box-shadow:0 0 10px 2px var(--pink);
+}
+
+/* ===== NAV ===== */
+nav{
+  position:fixed; top:0; left:0; right:0;
+  z-index:100;
+  backdrop-filter:blur(14px);
+  background:rgba(21,9,16,0.55);
+  border-bottom:1px solid var(--line);
+}
+.nav-inner{
+  max-width:var(--maxw); margin:0 auto; padding:16px 28px;
+  display:flex; align-items:center; justify-content:space-between;
+}
+.brand{
+  font-family:'Space Grotesk',sans-serif;
+  font-size:18px;
+  font-weight:500;
+  letter-spacing:0.01em;
+  display:flex; align-items:center; gap:10px;
+}
+.brand .dot{
+  width:8px;height:8px;border-radius:50%;
+  background:var(--pink);
+  box-shadow:0 0 12px 3px rgba(255,77,148,0.7);
+  animation:pulse 1.8s ease-in-out infinite;
+}
+@keyframes pulse{0%,100%{opacity:1; transform:scale(1);} 50%{opacity:0.5; transform:scale(0.8);}}
+
+.nav-links{display:flex; gap:34px; font-size:14px; font-weight:300; color:var(--text-soft);}
+.nav-links a{transition:color 0.25s ease; position:relative;}
+.nav-links a:hover, .nav-links a.active{color:var(--text);}
+.nav-links a::after{
+  content:''; position:absolute; left:0; bottom:-6px; width:0; height:1px;
+  background:var(--pink); transition:width 0.25s ease;
+}
+.nav-links a:hover::after, .nav-links a.active::after{width:100%;}
+
+.nav-cta{
+  font-family:'JetBrains Mono',monospace;
+  font-size:12px;
+  border:1px solid var(--line-strong);
+  padding:9px 18px;
+  border-radius:999px;
+  color:var(--text);
+  transition:border-color 0.25s ease, background 0.25s ease;
+  position:relative;
+  overflow:hidden;
+}
+.nav-cta:hover{border-color:var(--pink); background:rgba(255,77,148,0.08);}
+
+.burger{
+  display:none;
+  flex-direction:column;
+  gap:5px;
+  cursor:pointer;
+  background:none;
+  border:none;
+  padding:6px;
+}
+.burger span{width:22px; height:1px; background:var(--text); display:block; transition:0.3s ease;}
+.burger.open span:nth-child(1){transform:translateY(6px) rotate(45deg);}
+.burger.open span:nth-child(2){opacity:0;}
+.burger.open span:nth-child(3){transform:translateY(-6px) rotate(-45deg);}
+
+.mobile-panel{
+  display:none;
+  flex-direction:column;
+  gap:0;
+  border-top:1px solid var(--line);
+  background:rgba(21,9,16,0.92);
+}
+.mobile-panel.open{display:flex;}
+.mobile-panel a{
+  padding:16px 28px;
+  border-bottom:1px solid var(--line);
+  font-size:15px;
+  color:var(--text-soft);
+}
+.mobile-panel a:hover{color:var(--text);}
+
+/* ===== SECTION GENERIC ===== */
+section{position:relative; z-index:1; padding:120px 0;}
+.section-head{max-width:640px; margin-bottom:64px;}
+.section-head h2{font-size:clamp(28px,4vw,42px); font-weight:400; margin-top:14px; color:var(--text);}
+.section-head p{color:var(--text-soft); margin-top:14px; font-size:15px;}
+
+/* ===== HERO ===== */
+.hero{
+  min-height:100vh;
+  display:flex;
+  align-items:center;
+  padding-top:120px;
+  padding-bottom:80px;
+}
+.hero-grid{
+  display:grid;
+  grid-template-columns:1.15fr 0.85fr;
+  gap:60px;
+  align-items:center;
+}
+.hero-copy .eyebrow{margin-bottom:22px;}
+.hero-copy h1{
+  font-size:clamp(40px,6.4vw,74px);
+  font-weight:400;
+  line-height:1.04;
+}
+.hero-copy h1 .char{
+  display:inline-block;
+  opacity:0;
+  transform:translateY(0.4em);
+  animation:charIn 0.6s cubic-bezier(.2,.7,.3,1) forwards;
+}
+@keyframes charIn{to{opacity:1; transform:translateY(0);}}
+.hero-copy h1 em{
+  font-style:normal;
+  font-weight:500;
+  background:linear-gradient(100deg, var(--pink), var(--lavender) 65%, var(--gold));
+  -webkit-background-clip:text;
+  background-clip:text;
+  color:transparent;
+  background-size:200% 100%;
+  animation:gradientShift 6s ease-in-out infinite;
+}
+@keyframes gradientShift{
+  0%,100%{background-position:0% 50%;}
+  50%{background-position:100% 50%;}
+}
+.hero-copy .tagline{
+  margin-top:24px;
+  font-size:17px;
+  color:var(--text-soft);
+  max-width:480px;
+}
+.hero-actions{display:flex; gap:16px; margin-top:38px; flex-wrap:wrap;}
+.btn{
+  font-family:'JetBrains Mono',monospace;
+  font-size:13px;
+  padding:14px 26px;
+  border-radius:999px;
+  display:inline-flex;
+  align-items:center;
+  gap:10px;
+  transition:transform 0.15s ease, opacity 0.25s ease, box-shadow 0.25s ease;
+  position:relative;
+  will-change:transform;
+}
+.btn-primary{
+  background:linear-gradient(100deg, var(--pink), var(--pink-dim));
+  color:#1c0a13;
+  font-weight:400;
+  box-shadow:0 8px 30px -8px rgba(255,77,148,0.55);
+}
+.btn-primary:hover{box-shadow:0 12px 34px -6px rgba(255,77,148,0.7);}
+.btn-ghost{
+  border:1px solid var(--line-strong);
+  color:var(--text);
+}
+.btn-ghost:hover{border-color:var(--lavender); color:var(--lavender);}
+
+.hero-stats{
+  display:flex; gap:36px; margin-top:56px;
+  border-top:1px solid var(--line); padding-top:26px;
+}
+.stat b{
+  display:block; font-family:'Space Grotesk',sans-serif; font-size:24px; font-weight:500; color:var(--text);
+}
+.stat span{font-size:12px; color:var(--text-soft); font-family:'JetBrains Mono',monospace; letter-spacing:0.06em;}
+
+/* phone mockup */
+.phone-stage{position:relative; display:flex; justify-content:center;}
+.phone{
+  width:270px;
+  height:540px;
+  border-radius:34px;
+  border:1px solid var(--line-strong);
+  background:linear-gradient(155deg, #2b1327, #180a15 60%);
+  position:relative;
+  overflow:hidden;
+  box-shadow:0 40px 90px -30px rgba(255,77,148,0.35), 0 0 0 6px #0e0509;
+  transition:transform 0.25s ease;
+  transform-style:preserve-3d;
+}
+.phone::before{
+  content:'';
+  position:absolute; inset:0;
+  background:radial-gradient(circle at 50% 20%, rgba(255,77,148,0.28), transparent 55%);
+}
+.phone-frame-img{
+  position:absolute; inset:0;
+  width:100%; height:100%;
+  object-fit:cover;
+  opacity:0.9;
+}
+.phone-placeholder{
+  position:absolute; inset:0;
+  display:flex; align-items:center; justify-content:center;
+  flex-direction:column;
+  gap:8px;
+  color:var(--text-soft);
+  font-family:'JetBrains Mono',monospace;
+  font-size:11px;
+  text-align:center;
+  padding:20px;
+}
+.phone-placeholder .ph-ring{
+  width:64px; height:64px; border-radius:50%;
+  border:1px dashed var(--line-strong);
+  display:flex; align-items:center; justify-content:center;
+  font-size:22px;
+}
+.live-tag{
+  position:absolute; top:16px; left:16px;
+  background:var(--pink);
+  color:#180a12;
+  font-family:'JetBrains Mono',monospace;
+  font-size:10px;
+  letter-spacing:0.12em;
+  padding:5px 10px;
+  border-radius:6px;
+  z-index:3;
+  display:flex; align-items:center; gap:6px;
+}
+.live-tag .lp{width:5px; height:5px; border-radius:50%; background:#180a12; animation:pulse 1.4s infinite;}
+.viewer-tag{
+  position:absolute; top:16px; right:16px;
+  background:rgba(0,0,0,0.35);
+  border:1px solid rgba(255,255,255,0.12);
+  color:var(--text);
+  font-family:'JetBrains Mono',monospace;
+  font-size:10px;
+  padding:5px 10px;
+  border-radius:6px;
+  z-index:3;
+}
+.phone-name{
+  position:absolute; bottom:20px; left:18px; right:18px; z-index:3;
+}
+.phone-name b{font-family:'Space Grotesk',sans-serif; font-size:15px; font-weight:500; display:block;}
+.phone-name span{font-size:11px; color:var(--text-soft);}
+.float-icons{position:absolute; inset:0; z-index:2; pointer-events:none; overflow:hidden;}
+.float-icons i{
+  position:absolute;
+  bottom:60px;
+  font-size:18px;
+  opacity:0;
+  animation:rise 3.6s linear infinite;
+}
+@keyframes rise{
+  0%{opacity:0; transform:translateY(0) scale(0.6);}
+  10%{opacity:1;}
+  85%{opacity:0.8;}
+  100%{opacity:0; transform:translateY(-360px) scale(1.1) translateX(var(--drift,10px));}
+}
+.glow-ring{
+  position:absolute; width:340px; height:340px; border-radius:50%;
+  border:1px solid rgba(255,77,148,0.18);
+  top:50%; left:50%; transform:translate(-50%,-50%);
+  animation:spin 24s linear infinite;
+  will-change:transform;
+}
+.glow-ring.r2{width:400px; height:400px; border-color:rgba(198,166,255,0.12); animation-duration:34s; animation-direction:reverse;}
+.glow-ring.r3{width:460px; height:460px; border-color:rgba(255,209,102,0.08); animation-duration:44s;}
+@keyframes spin{to{transform:translate(-50%,-50%) rotate(360deg);}}
+
+@media (prefers-reduced-motion:reduce){
+  *{animation:none !important; transition:none !important;}
+}
+
+/* ===== MARQUEE STRIP ===== */
+.marquee-strip{
+  border-top:1px solid var(--line);
+  border-bottom:1px solid var(--line);
+  padding:22px 0;
+  overflow:hidden;
+  position:relative;
+  z-index:1;
+}
+.marquee-track{
+  display:flex;
+  gap:48px;
+  width:max-content;
+  animation:marquee 26s linear infinite;
+}
+.marquee-track span{
+  font-family:'JetBrains Mono',monospace;
+  font-size:12.5px;
+  letter-spacing:0.1em;
+  color:var(--text-soft);
+  display:flex;
+  align-items:center;
+  gap:10px;
+  white-space:nowrap;
+}
+.marquee-track span::before{
+  content:'✦';
+  color:var(--pink);
+  font-size:10px;
+}
+@keyframes marquee{
+  from{transform:translateX(0);}
+  to{transform:translateX(-50%);}
+}
+
+/* ===== ABOUT ===== */
+.about-grid{
+  display:grid;
+  grid-template-columns:0.6fr 1fr;
+  gap:64px;
+  align-items:center;
+}
+.about-photo{
+  aspect-ratio:4/5;
+  border-radius:var(--radius);
+  border:1px solid var(--line-strong);
+  background:linear-gradient(160deg, rgba(255,77,148,0.12), rgba(198,166,255,0.08));
+  position:relative;
+  overflow:hidden;
+}
+.about-photo img{width:100%; height:100%; object-fit:cover; display:block;}
+.about-photo .img-fallback{
+  position:absolute; inset:0;
+  display:flex; flex-direction:column; align-items:center; justify-content:center;
+  gap:10px; color:var(--text-soft); font-family:'JetBrains Mono',monospace; font-size:11px; text-align:center; padding:20px;
+}
+.about-photo::after{
+  content:''; position:absolute; inset:0;
+  background:linear-gradient(180deg, transparent 60%, rgba(21,9,16,0.6));
+  pointer-events:none;
+}
+.about-copy p{color:var(--text-soft); font-size:16px; margin-top:18px; max-width:520px;}
+.about-copy .signature-line{
+  margin-top:34px; padding-top:24px; border-top:1px solid var(--line);
+  display:flex; gap:28px; flex-wrap:wrap;
+}
+.mini-fact b{display:block; font-family:'Space Grotesk',sans-serif; font-size:14px; color:var(--text); font-weight:500;}
+.mini-fact span{font-size:12px; color:var(--text-soft);}
+
+/* ===== HIGHLIGHTS (cards) ===== */
+.card-grid{display:grid; grid-template-columns:repeat(3,1fr); gap:22px;}
+.card{
+  background:var(--bg-card);
+  border:1px solid var(--line);
+  border-radius:var(--radius);
+  padding:32px 28px;
+  transition:border-color 0.3s ease, transform 0.15s ease, box-shadow 0.3s ease;
+  position:relative;
+  overflow:hidden;
+  transform-style:preserve-3d;
+  will-change:transform;
+}
+.card::before{
+  content:'';
+  position:absolute;
+  top:var(--my,50%); left:var(--mx,50%);
+  width:220px; height:220px;
+  background:radial-gradient(circle, rgba(255,77,148,0.14), transparent 70%);
+  transform:translate(-50%,-50%);
+  opacity:0;
+  transition:opacity 0.3s ease;
+  pointer-events:none;
+}
+.card:hover::before{opacity:1;}
+.card:hover{border-color:var(--pink-dim); box-shadow:0 18px 40px -20px rgba(255,77,148,0.35);}
+.card .num{font-family:'JetBrains Mono',monospace; font-size:12px; color:var(--pink);}
+.card h3{font-size:19px; font-weight:400; margin-top:16px; color:var(--text);}
+.card p{font-size:14px; color:var(--text-soft); margin-top:12px;}
+.card .card-bar{
+  margin-top:20px;
+  height:2px;
+  background:var(--line);
+  border-radius:2px;
+  overflow:hidden;
+}
+.card .card-bar i{
+  display:block; height:100%; width:0%;
+  background:linear-gradient(90deg, var(--pink), var(--lavender));
+  transition:width 1s cubic-bezier(.2,.7,.3,1);
+}
+.card.in .card-bar i{width:var(--fill,70%);}
+
+/* ===== TOOLKIT (chips) ===== */
+.chip-row{display:flex; flex-wrap:wrap; gap:12px;}
+.chip{
+  font-family:'JetBrains Mono',monospace;
+  font-size:12.5px;
+  padding:11px 20px;
+  border-radius:999px;
+  border:1px solid var(--line-strong);
+  color:var(--text-soft);
+  transition:all 0.25s ease;
+  cursor:default;
+  position:relative;
+}
+.chip:hover{border-color:var(--gold); color:var(--gold); background:rgba(255,209,102,0.06); transform:translateY(-2px);}
+
+/* ===== TIMELINE ===== */
+.timeline{position:relative; padding-left:34px; border-left:1px solid var(--line);}
+.timeline .t-progress{
+  position:absolute; left:-1px; top:0; width:1px; height:0%;
+  background:linear-gradient(180deg, var(--pink), var(--lavender));
+  transition:height 0.1s linear;
+}
+.t-item{position:relative; padding-bottom:46px; cursor:default;}
+.t-item:last-child{padding-bottom:0;}
+.t-item::before{
+  content:''; position:absolute; left:-40px; top:4px;
+  width:9px; height:9px; border-radius:50%;
+  background:var(--bg); border:1px solid var(--pink);
+  box-shadow:0 0 0 3px rgba(255,77,148,0.15);
+  transition:box-shadow 0.3s ease, background 0.3s ease;
+}
+.t-item:hover::before{background:var(--pink); box-shadow:0 0 0 5px rgba(255,77,148,0.22);}
+.t-year{font-family:'JetBrains Mono',monospace; font-size:12px; color:var(--pink); letter-spacing:0.08em;}
+.t-item h3{font-size:18px; font-weight:400; margin-top:8px; color:var(--text);}
+.t-item p{font-size:14px; color:var(--text-soft); margin-top:6px; max-width:460px;}
+
+/* ===== TESTIMONIALS ===== */
+.chat-grid{display:grid; grid-template-columns:1fr 1fr; gap:22px;}
+.chat-bubble{
+  background:var(--bg-card);
+  border:1px solid var(--line);
+  border-radius:var(--radius);
+  padding:26px 26px;
+  position:relative;
+  transition:transform 0.3s ease, border-color 0.3s ease;
+}
+.chat-bubble:hover{transform:translateY(-4px); border-color:var(--line-strong);}
+.chat-bubble .quote-mark{color:var(--pink); font-family:'Space Grotesk',sans-serif; font-size:32px; line-height:1;}
+.chat-bubble p{font-size:14.5px; color:var(--text-soft); margin-top:10px;}
+.chat-who{display:flex; align-items:center; gap:12px; margin-top:20px;}
+.chat-avatar{
+  width:38px; height:38px; border-radius:50%;
+  background:linear-gradient(140deg, var(--pink), var(--lavender));
+  display:flex; align-items:center; justify-content:center;
+  font-family:'Space Grotesk',sans-serif; font-size:14px; color:#180a12; font-weight:500;
+}
+.chat-who b{font-size:13.5px; font-weight:500; display:block; color:var(--text);}
+.chat-who span{font-size:11.5px; color:var(--text-soft);}
+
+/* ===== CONTACT / FOOTER ===== */
+.contact-panel{
+  border:1px solid var(--line-strong);
+  border-radius:24px;
+  padding:60px 50px;
+  background:linear-gradient(140deg, rgba(255,77,148,0.08), rgba(198,166,255,0.05));
+  display:grid;
+  grid-template-columns:1.1fr 0.9fr;
+  gap:40px;
+  align-items:center;
+  position:relative;
+  overflow:hidden;
+}
+.contact-panel h2{font-size:clamp(26px,3.6vw,38px); font-weight:400;}
+.contact-panel p{color:var(--text-soft); margin-top:14px; max-width:420px;}
+.contact-list{display:flex; flex-direction:column; gap:16px;}
+.contact-row{
+  display:flex; justify-content:space-between; align-items:center;
+  border-bottom:1px solid var(--line); padding-bottom:14px;
+  font-size:14px;
+  transition:padding-left 0.25s ease;
+}
+.contact-row:hover{padding-left:6px;}
+.contact-row span:first-child{color:var(--text-soft); font-family:'JetBrains Mono',monospace; font-size:11.5px; letter-spacing:0.08em;}
+.contact-row a, .contact-row span:last-child{color:var(--text); transition:color 0.25s ease;}
+.contact-row a:hover{color:var(--pink);}
+
+/* copy-to-clipboard micro affordance */
+.copy-hint{
+  font-family:'JetBrains Mono',monospace;
+  font-size:9.5px;
+  color:var(--text-soft);
+  opacity:0;
+  margin-left:8px;
+  transition:opacity 0.2s ease;
+}
+.contact-row:hover .copy-hint{opacity:0.7;}
+
+footer{padding:50px 0 60px; text-align:center;}
+footer p{font-size:12px; color:var(--text-soft); font-family:'JetBrains Mono',monospace; letter-spacing:0.04em;}
+footer .certify{max-width:520px; margin:0 auto 18px; font-family:'Inter',sans-serif; font-size:13px; color:var(--text-soft); font-style:italic;}
+
+/* back to top */
+.to-top{
+  position:fixed;
+  right:24px; bottom:24px;
+  width:42px; height:42px;
+  border-radius:50%;
+  border:1px solid var(--line-strong);
+  background:rgba(29,15,26,0.75);
+  backdrop-filter:blur(8px);
+  display:flex; align-items:center; justify-content:center;
+  color:var(--text-soft);
+  font-family:'JetBrains Mono',monospace;
+  font-size:14px;
+  cursor:pointer;
+  z-index:90;
+  opacity:0;
+  transform:translateY(10px);
+  transition:opacity 0.3s ease, transform 0.3s ease, border-color 0.25s ease, color 0.25s ease;
+  pointer-events:none;
+}
+.to-top.show{opacity:1; transform:translateY(0); pointer-events:auto;}
+.to-top:hover{border-color:var(--pink); color:var(--pink);}
+
+/* reveal animation */
+.reveal{opacity:0; transform:translateY(18px); transition:opacity 0.7s ease, transform 0.7s ease;}
+.reveal.in{opacity:1; transform:translateY(0);}
+.stagger.in > *{opacity:1; transform:translateY(0);}
+.stagger > *{opacity:0; transform:translateY(16px); transition:opacity 0.6s ease, transform 0.6s ease;}
+.stagger > *:nth-child(1){transition-delay:0s;}
+.stagger > *:nth-child(2){transition-delay:0.1s;}
+.stagger > *:nth-child(3){transition-delay:0.2s;}
+.stagger > *:nth-child(4){transition-delay:0.3s;}
+.stagger > *:nth-child(5){transition-delay:0.4s;}
+
+/* ===== RESPONSIVE ===== */
+@media (max-width:980px){
+  .hero-grid{grid-template-columns:1fr; gap:52px;}
+  .phone-stage{order:-1;}
+  .about-grid{grid-template-columns:1fr; gap:36px;}
+  .about-photo{max-width:320px; margin:0 auto;}
+  .card-grid{grid-template-columns:1fr 1fr;}
+  .chat-grid{grid-template-columns:1fr;}
+  .contact-panel{grid-template-columns:1fr; padding:44px 30px;}
+}
+
+@media (max-width:768px){
+  .nav-links{display:none;}
+  .nav-cta{display:none;}
+  .burger{display:flex;}
+  section{padding:84px 0;}
+  .hero{padding-top:110px;}
+  .hero-stats{gap:22px; flex-wrap:wrap;}
+  .card-grid{grid-template-columns:1fr;}
+  .phone{width:230px; height:460px;}
+  .cursor-glow{display:none;}
+}
+
+@media (max-width:480px){
+  .wrap{padding:0 20px;}
+  .hero-copy .tagline{max-width:100%;}
+  .contact-panel{padding:32px 22px;}
+}
+</style>
+</head>
+<body>
+
+<div class="progress-bar" id="progressBar"></div>
+<div class="cursor-glow" id="cursorGlow"></div>
+
+<nav>
+  <div class="nav-inner">
+    <div class="brand"><span class="dot"></span> Jennyjoy Cailo</div>
+    <div class="nav-links" id="navLinks">
+      <a href="#about" data-nav>About</a>
+      <a href="#highlights" data-nav>Highlights</a>
+      <a href="#toolkit" data-nav>Toolkit</a>
+      <a href="#journey" data-nav>Journey</a>
+      <a href="#testimonials" data-nav>Testimonials</a>
+    </div>
+    <a href="#contact" class="nav-cta">Book me</a>
+    <button class="burger" id="burger" aria-label="Open menu"><span></span><span></span><span></span></button>
+  </div>
+  <div class="mobile-panel" id="mobilePanel">
+    <a href="#about">About</a>
+    <a href="#highlights">Highlights</a>
+    <a href="#toolkit">Toolkit</a>
+    <a href="#journey">Journey</a>
+    <a href="#testimonials">Testimonials</a>
+    <a href="#contact">Book me</a>
+  </div>
+</nav>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="wrap hero-grid">
+    <div class="hero-copy">
+      <div class="eyebrow">Live now · Las Piñas City, PH</div>
+      <h1 id="heroHeading">Hosting live,<br>selling with <em>heart</em>.</h1>
+      <p class="tagline">I'm Jennyjoy — a TikTok live host and brand ambassador who turns a scroll into a room full of people who trust me, stay for the story, and stick around for the products.</p>
+      <div class="hero-actions">
+        <a href="#contact" class="btn btn-primary" data-magnetic>Work with me →</a>
+        <a href="#highlights" class="btn btn-ghost" data-magnetic>See my highlights</a>
+      </div>
+      <div class="hero-stats">
+        <div class="stat"><b>Live-first</b><span>HOSTING STYLE</span></div>
+        <div class="stat"><b>CTR · ADV</b><span>DASHBOARDS I TRACK</span></div>
+        <div class="stat"><b>Talon Tres</b><span>HOME BASE</span></div>
+      </div>
+    </div>
+
+    <div class="phone-stage">
+      <div class="glow-ring"></div>
+      <div class="glow-ring r2"></div>
+      <div class="glow-ring r3"></div>
+      <div class="phone" id="phone">
+        <div class="live-tag"><span class="lp"></span> LIVE</div>
+        <div class="viewer-tag" id="viewerCount">1.2K watching</div>
+        <img class="phone-frame-img" src="jenny.jpg" alt="Jennyjoy Cailo live" onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';">
+        <div class="phone-placeholder" style="display:none;">
+          <div class="ph-ring">📷</div>
+          <span>Drop <b>jenny.jpg</b><br>in this folder to<br>show your photo here</span>
+        </div>
+        <div class="float-icons" id="floatIcons"></div>
+        <div class="phone-name"><b>Jennyjoy Cailo</b><span>Live Host & Brand Ambassador</span></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- MARQUEE -->
+<div class="marquee-strip">
+  <div class="marquee-track" id="marqueeTrack">
+    <span>Time management</span>
+    <span>Communication & presentation</span>
+    <span>Responsible</span>
+    <span>Workaholic energy</span>
+    <span>Always learning something new</span>
+    <span>Time management</span>
+    <span>Communication & presentation</span>
+    <span>Responsible</span>
+    <span>Workaholic energy</span>
+    <span>Always learning something new</span>
+  </div>
+</div>
+
+<!-- ABOUT -->
+<section id="about">
+  <div class="wrap about-grid reveal">
+    <div class="about-photo">
+      <img src="jenny.jpg" alt="Jennyjoy Cailo portrait" onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';">
+      <div class="img-fallback" style="display:none;">
+        <div class="ph-ring" style="width:56px;height:56px;border-radius:50%;border:1px dashed var(--line-strong);display:flex;align-items:center;justify-content:center;font-size:20px;">🙂</div>
+        <span>Place <b>jenny.jpg</b> next to this<br>file to show your photo</span>
+      </div>
+    </div>
+    <div class="about-copy">
+      <div class="eyebrow">About me</div>
+      <h2>Growing every room I step into.</h2>
+      <p>I'm joining an organization that values professional development — one that helps me broaden my knowledge and experience while giving me new skills to bring to the table. Every live I host is a chance to learn something that makes the next one better, for the audience and for the brand I'm representing.</p>
+      <p>Based in Talon Tres, Las Piñas City, I bring the same energy on-screen as I do off it: curious, dependable, and always a little early to set up.</p>
+      <div class="signature-line">
+        <div class="mini-fact"><b>Las Piñas City</b><span>Based in</span></div>
+        <div class="mini-fact"><b>Grade 12, ABM</b><span>Senior high track</span></div>
+        <div class="mini-fact"><b>People-first</b><span>Hosting philosophy</span></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- HIGHLIGHTS -->
+<section id="highlights">
+  <div class="wrap">
+    <div class="section-head reveal">
+      <div class="eyebrow">On-air highlights</div>
+      <h2>What I bring to the stream.</h2>
+      <p>Three things every host needs — and the three I lead with, every session.</p>
+    </div>
+    <div class="card-grid stagger reveal" id="cardGrid">
+      <div class="card" data-tilt style="--fill:82%;">
+        <div class="num">01 / Audience</div>
+        <h3>Captures attention, keeps it</h3>
+        <p>I know how to hold a room's interest because I'm genuinely adept at interacting with people — reading the chat, responding in real time, and making every viewer feel seen.</p>
+        <div class="card-bar"><i></i></div>
+      </div>
+      <div class="card" data-tilt style="--fill:76%;">
+        <div class="num">02 / Strategy</div>
+        <h3>My own marketing instinct</h3>
+        <p>I come in with my own point of view on how to sell a product — the pacing, the hook, the moment to introduce a deal — rather than reading off a script.</p>
+        <div class="card-bar"><i></i></div>
+      </div>
+      <div class="card" data-tilt style="--fill:88%;">
+        <div class="num">03 / Data</div>
+        <h3>Dashboards I actually watch</h3>
+        <p>I track CTR, ad performance, and interaction rate while I host, pairing the numbers with a positive, trust-first energy that keeps viewers coming back.</p>
+        <div class="card-bar"><i></i></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- TOOLKIT -->
+<section id="toolkit">
+  <div class="wrap">
+    <div class="section-head reveal">
+      <div class="eyebrow">Toolkit</div>
+      <h2>The habits behind the highlight reel.</h2>
+    </div>
+    <div class="chip-row stagger reveal">
+      <div class="chip">Time management</div>
+      <div class="chip">Communication & presentation</div>
+      <div class="chip">Responsible</div>
+      <div class="chip">Workaholic energy</div>
+      <div class="chip">Always learning something new</div>
+    </div>
+  </div>
+</section>
+
+<!-- JOURNEY -->
+<section id="journey">
+  <div class="wrap">
+    <div class="section-head reveal">
+      <div class="eyebrow">My journey</div>
+      <h2>Where the story started.</h2>
+    </div>
+    <div class="timeline reveal" id="timeline">
+      <div class="t-progress" id="timelineProgress"></div>
+      <div class="t-item">
+        <div class="t-year">2022 – 2023</div>
+        <h3>Golden Acres National High School</h3>
+        <p>Senior high school, Grade 12 — Accountancy and Business Management strand.</p>
+      </div>
+      <div class="t-item">
+        <div class="t-year">2016 – 2020</div>
+        <h3>Las Piñas East National High School</h3>
+        <p>Talon Village Annex, Rose of Heaven Dr., Las Piñas City.</p>
+      </div>
+      <div class="t-item">
+        <div class="t-year">2010 – 2016</div>
+        <h3>Talon Tres Elementary School</h3>
+        <p>Carmencita Village, Talon Tres, Las Piñas City.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- TESTIMONIALS -->
+<section id="testimonials">
+  <div class="wrap">
+    <div class="section-head reveal">
+      <div class="eyebrow">In their words</div>
+      <h2>People who've worked with me.</h2>
+    </div>
+    <div class="chat-grid stagger reveal">
+      <div class="chat-bubble">
+        <div class="quote-mark">"</div>
+        <p>Reliable, easy to reach, and someone the team trusts to represent us well.</p>
+        <div class="chat-who">
+          <div class="chat-avatar">EC</div>
+          <div><b>Ezekiel Collantes</b><span>CSR · 0950 839 1779</span></div>
+        </div>
+      </div>
+      <div class="chat-bubble">
+        <div class="quote-mark">"</div>
+        <p>Understands the numbers behind a good live session, not just the energy in front of the camera.</p>
+        <div class="chat-who">
+          <div class="chat-avatar">MB</div>
+          <div><b>Maan P. Balitaosan</b><span>Sales Manager, PayMaya · 0992 563 4947</span></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CONTACT -->
+<section id="contact">
+  <div class="wrap">
+    <div class="contact-panel reveal">
+      <div>
+        <div class="eyebrow">Let's go live</div>
+        <h2>Ready for the next stream.</h2>
+        <p>Have a product to sell, a launch to host, or a brand that needs a face people trust? I'm one message away.</p>
+      </div>
+      <div class="contact-list">
+        <div class="contact-row"><span>PHONE</span><span><a href="tel:09508448691">0950 844 8691</a><span class="copy-hint">click to call</span></span></div>
+        <div class="contact-row"><span>EMAIL</span><span><a href="mailto:Jenjoycailo23@gmail.com">Jenjoycailo23@gmail.com</a><span class="copy-hint">click to email</span></span></div>
+        <div class="contact-row"><span>ADDRESS</span><span>Blk 10 Lot 4, Saint Louie Village, Talon Tres, Las Piñas City</span></div>
+        <div class="contact-row"><span>TIKTOK</span><span>@jennyjoycailo</span></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <p class="certify">I hereby certify that the above statement is true and correct according to the best of my knowledge. — Jennyjoy Cailo</p>
+  <p>© 2026 Jennyjoy Cailo · Live Host & Brand Ambassador</p>
+</footer>
+
+<div class="to-top" id="toTop" title="Back to top">↑</div>
+
+<script>
+// mobile nav toggle
+const burger = document.getElementById('burger');
+const panel = document.getElementById('mobilePanel');
+burger.addEventListener('click', () => {
+  burger.classList.toggle('open');
+  panel.classList.toggle('open');
+});
+panel.querySelectorAll('a').forEach(a => a.addEventListener('click', () => {
+  burger.classList.remove('open');
+  panel.classList.remove('open');
+}));
+
+const prefersReduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+// floating hearts/gifts in phone mockup
+if (!prefersReduced) {
+  const iconsPool = ['💖','🎁','✨','💛'];
+  const container = document.getElementById('floatIcons');
+  function spawnIcon(){
+    const el = document.createElement('i');
+    el.textContent = iconsPool[Math.floor(Math.random()*iconsPool.length)];
+    el.style.left = (10 + Math.random()*80) + '%';
+    el.style.setProperty('--drift', (Math.random()*40 - 20) + 'px');
+    el.style.animationDuration = (2.8 + Math.random()*1.6) + 's';
+    container.appendChild(el);
+    setTimeout(() => el.remove(), 4500);
+  }
+  setInterval(spawnIcon, 700);
+  spawnIcon();
+
+  // viewer count ticker
+  const viewerEl = document.getElementById('viewerCount');
+  let base = 1200;
+  setInterval(() => {
+    base += Math.floor(Math.random()*9) - 4;
+    if (base < 900) base = 900;
+    viewerEl.textContent = (base/1000).toFixed(1) + 'K watching';
+  }, 1800);
+}
+
+// scroll reveal
+const revealEls = document.querySelectorAll('.reveal');
+const io = new IntersectionObserver((entries) => {
+  entries.forEach(entry => {
+    if (entry.isIntersecting) {
+      entry.target.classList.add('in');
+      io.unobserve(entry.target);
+    }
+  });
+}, { threshold: 0.15 });
+revealEls.forEach(el => io.observe(el));
+
+// card fill-bar trigger once cards are revealed
+const cardObserver = new IntersectionObserver((entries) => {
+  entries.forEach(entry => {
+    if (entry.isIntersecting){
+      entry.target.classList.add('in');
+    }
+  });
+}, { threshold: 0.3 });
+document.querySelectorAll('.card').forEach(c => cardObserver.observe(c));
+
+// scroll progress bar
+const progressBar = document.getElementById('progressBar');
+function updateProgress(){
+  const h = document.documentElement;
+  const scrolled = h.scrollTop;
+  const height = h.scrollHeight - h.clientHeight;
+  const pct = height > 0 ? (scrolled / height) * 100 : 0;
+  progressBar.style.width = pct + '%';
+}
+document.addEventListener('scroll', updateProgress, { passive:true });
+updateProgress();
+
+// back to top button
+const toTop = document.getElementById('toTop');
+function toggleToTop(){
+  if (window.scrollY > 500){ toTop.classList.add('show'); }
+  else { toTop.classList.remove('show'); }
+}
+document.addEventListener('scroll', toggleToTop, { passive:true });
+toTop.addEventListener('click', () => window.scrollTo({top:0, behavior: prefersReduced ? 'auto' : 'smooth'}));
+
+// scrollspy for nav links
+const navLinkEls = document.querySelectorAll('#navLinks a[data-nav]');
+const sections = Array.from(navLinkEls).map(a => document.querySelector(a.getAttribute('href'))).filter(Boolean);
+function updateActiveNav(){
+  let currentId = null;
+  const scrollPos = window.scrollY + 140;
+  sections.forEach(sec => {
+    if (sec.offsetTop <= scrollPos) currentId = sec.id;
+  });
+  navLinkEls.forEach(a => {
+    a.classList.toggle('active', a.getAttribute('href') === '#' + currentId);
+  });
+}
+document.addEventListener('scroll', updateActiveNav, { passive:true });
+updateActiveNav();
+
+// timeline vertical progress fill as you scroll through the journey section
+const timelineEl = document.getElementById('timeline');
+const timelineProgress = document.getElementById('timelineProgress');
+function updateTimelineProgress(){
+  if (!timelineEl) return;
+  const rect = timelineEl.getBoundingClientRect();
+  const vh = window.innerHeight;
+  const total = rect.height;
+  let visible = vh * 0.75 - rect.top;
+  visible = Math.max(0, Math.min(total, visible));
+  const pct = total > 0 ? (visible / total) * 100 : 0;
+  timelineProgress.style.height = pct + '%';
+}
+document.addEventListener('scroll', updateTimelineProgress, { passive:true });
+updateTimelineProgress();
+
+if (!prefersReduced) {
+  // ambient cursor glow that follows the pointer
+  const glow = document.getElementById('cursorGlow');
+  let gx = window.innerWidth/2, gy = window.innerHeight/2, cx = gx, cy = gy;
+  document.addEventListener('mousemove', (e) => {
+    gx = e.clientX; gy = e.clientY;
+    glow.style.opacity = '1';
+  });
+  document.addEventListener('mouseleave', () => { glow.style.opacity = '0'; });
+  function animateGlow(){
+    cx += (gx - cx) * 0.12;
+    cy += (gy - cy) * 0.12;
+    glow.style.transform = `translate(${cx}px, ${cy}px) translate(-50%,-50%)`;
+    requestAnimationFrame(animateGlow);
+  }
+  animateGlow();
+
+  // subtle 3D tilt on highlight cards
+  document.querySelectorAll('[data-tilt]').forEach(card => {
+    card.addEventListener('mousemove', (e) => {
+      const r = card.getBoundingClientRect();
+      const px = (e.clientX - r.left) / r.width;
+      const py = (e.clientY - r.top) / r.height;
+      const rotX = (py - 0.5) * -6;
+      const rotY = (px - 0.5) * 6;
+      card.style.transform = `perspective(700px) rotateX(${rotX}deg) rotateY(${rotY}deg) translateY(-2px)`;
+      card.style.setProperty('--mx', (px*100) + '%');
+      card.style.setProperty('--my', (py*100) + '%');
+    });
+    card.addEventListener('mouseleave', () => {
+      card.style.transform = 'perspective(700px) rotateX(0) rotateY(0) translateY(0)';
+    });
+  });
+
+  // magnetic pull on hero buttons
+  document.querySelectorAll('[data-magnetic]').forEach(btn => {
+    btn.addEventListener('mousemove', (e) => {
+      const r = btn.getBoundingClientRect();
+      const mx = e.clientX - (r.left + r.width/2);
+      const my = e.clientY - (r.top + r.height/2);
+      btn.style.transform = `translate(${mx*0.18}px, ${my*0.35}px)`;
+    });
+    btn.addEventListener('mouseleave', () => { btn.style.transform = 'translate(0,0)'; });
+  });
+
+  // gentle parallax on the phone + glow rings based on pointer position
+  const phone = document.getElementById('phone');
+  const rings = document.querySelectorAll('.glow-ring');
+  document.querySelector('.phone-stage')?.addEventListener('mousemove', (e) => {
+    const r = e.currentTarget.getBoundingClientRect();
+    const px = (e.clientX - r.left) / r.width - 0.5;
+    const py = (e.clientY - r.top) / r.height - 0.5;
+    phone.style.transform = `rotateY(${px*8}deg) rotateX(${py*-8}deg)`;
+    rings.forEach((ring, i) => {
+      ring.style.marginLeft = (px * (10 + i*6)) + 'px';
+      ring.style.marginTop = (py * (10 + i*6)) + 'px';
+    });
+  });
+  document.querySelector('.phone-stage')?.addEventListener('mouseleave', () => {
+    phone.style.transform = 'rotateY(0) rotateX(0)';
+    rings.forEach(ring => { ring.style.marginLeft = '0'; ring.style.marginTop = '0'; });
+  });
+
+  // split hero heading into animated characters/words on load
+  const heading = document.getElementById('heroHeading');
+  if (heading) {
+    const walker = (node) => {
+      node.childNodes.forEach(child => {
+        if (child.nodeType === 3 && child.textContent.trim().length) {
+          const words = child.textContent.split(' ');
+          const frag = document.createDocumentFragment();
+          words.forEach((w, i) => {
+            const span = document.createElement('span');
+            span.className = 'char';
+            span.textContent = w + (i < words.length - 1 ? '\u00A0' : '');
+            frag.appendChild(span);
+          });
+          child.replaceWith(frag);
+        }
+      });
+    };
+    walker(heading);
+    let d = 0;
+    heading.querySelectorAll('.char').forEach(span => {
+      span.style.animationDelay = (d) + 's';
+      d += 0.05;
+    });
+  }
+}
+</script>
+
+</body>
+</html>
